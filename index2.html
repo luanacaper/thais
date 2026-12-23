@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Um presente para a Thaís</title>
+<style>
+  :root{--creme:#fbf6ec;--ouro:#b8913f;--texto:#4a3b2a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:var(--creme);color:var(--texto);font-family:Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  .moldura{width:100%;max-width:520px;border:1px solid var(--ouro);outline:1px solid var(--ouro);outline-offset:6px;padding:40px 24px;text-align:center}
+  h1{font-weight:normal;font-size:2rem;margin:12px 0 8px}
+  p{font-size:1.05rem;line-height:1.6}
+  .laco{font-size:2.4rem}
+  .conta{display:flex;justify-content:center;gap:12px;margin:28px 0}
+  .conta div{min-width:64px}
+  .conta b{display:block;font-size:2rem;color:var(--ouro);font-weight:normal}
+  .conta span{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  .assina{margin-top:24px;font-style:italic;font-size:.95rem}
+  #video{display:none}
+  .abrir{display:inline-block;margin-top:26px;padding:16px 30px;border-radius:999px;background:var(--ouro);color:#fff;font-size:1.15rem;text-decoration:none;animation:pulsa 1.8s ease-in-out infinite}
+  @keyframes pulsa{50%{transform:scale(1.06)}}
+  video,iframe{width:100%;aspect-ratio:9/16;max-height:80vh;border:0;margin-top:20px;background:#000}
+</style>
+</head>
+<body>
+<main class="moldura">
+  <section id="espera">
+    <div class="laco">🎁</div>
+    <h1>Thaís, seu presente abre em breve</h1>
+    <p>Preparamos uma surpresa com muito amor. Ela abre no dia 23 de dezembro.</p>
+    <div class="conta">
+      <div><b id="d">0</b><span>dias</span></div>
+      <div><b id="h">0</b><span>horas</span></div>
+      <div><b id="m">0</b><span>min</span></div>
+      <div><b id="s">0</b><span>seg</span></div>
+    </div>
+    <p>Volte aqui no dia 23. ❤️</p>
+  </section>
+  <section id="video">
+    <div class="laco">❤️</div>
+    <h1>Feliz aniversário, Thaís!</h1>
+    <p>Preparamos um presente com muito amor para você.</p>
+    <a class="abrir" href="https://luanacaper.github.io/thais-aniversario/">Abrir meu presente 🎁</a>
+  </section>
+  <p class="assina">Com todo o nosso amor,<br>sua família e seus amigos</p>
+</main>
+<script>
+  // Coloque aqui o vídeo quando estiver pronto:
+  // VIDEO = "video.mp4"  (arquivo nesta mesma pasta)  ou  VIDEO = "https://www.youtube.com/embed/ID"
+  var VIDEO = "";
+  var ABRE = new Date("2026-12-23T00:00:00-03:00").getTime();
+  function z(n){return n}
+  function tick(){
+    var f = ABRE - Date.now();
+    if (f <= 0){
+      document.getElementById('espera').style.display='none';
+      document.getElementById('video').style.display='block';
+      if (VIDEO){
+        document.getElementById('player').innerHTML = VIDEO.indexOf('youtube')>-1
+          ? '<iframe src="'+VIDEO+'" allowfullscreen></iframe>'
+          : '<video src="'+VIDEO+'" controls playsinline></video>';
+      }
+      return;
+    }
+    document.getElementById('d').textContent=Math.floor(f/864e5);
+    document.getElementById('h').textContent=Math.floor(f%864e5/36e5);
+    document.getElementById('m').textContent=Math.floor(f%36e5/6e4);
+    document.getElementById('s').textContent=Math.floor(f%6e4/1e3);
+    setTimeout(tick,1000);
+  }
+  tick();
+</script>
+</body>
+</html>
